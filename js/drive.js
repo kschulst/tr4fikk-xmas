@@ -138,7 +138,7 @@ const Drive = (() => {
       at: 7650, key: 'utrykning',
       pre() {
         amb = add({ type: 'ambulance', x: 218, s: st.p.s - 120, w: 24, h: 52, vs: 0 });
-        toast('🚨 Sirener bak deg!', '#1d5fb4');
+        toast('Sirener bak deg!', '#1d5fb4');
       },
       onAnswer() { this.go = true; },
       check() {
@@ -147,7 +147,7 @@ const Drive = (() => {
         if (!this.passed && amb.s >= st.p.s) {
           this.passed = true;
           if (st.p.x < 250 || kmh(st.p.v) > 30) fault('Ga ikke ambulansen fri veg (hold til høyre, under 30 km/t)');
-          else toast('Bra! Du ga ambulansen fri veg 👍');
+          else toast('Bra! Du ga ambulansen fri veg');
         }
         if (amb.s > st.p.s + 1000) amb.dead = true;
       },
@@ -269,7 +269,7 @@ const Drive = (() => {
     st.paused = true;
     opts.ask(ev.key, (ok) => {
       st.answers.push(ok);
-      toast(ok ? 'Riktig svar ✔' : 'Feil svar ✘', ok ? '#1b4332' : '#c8102e');
+      toast(ok ? 'Riktig svar' : 'Feil svar', ok ? '#1b4332' : '#c8102e');
       ev.onAnswer();
       st.paused = false;
       last = performance.now();
@@ -279,7 +279,7 @@ const Drive = (() => {
   function crash(reason) {
     st.ended = true;
     st.crash = reason;
-    toast('💥 ' + reason, '#c8102e');
+    toast(reason, '#c8102e');
     setTimeout(() => done(), 1800);
   }
   function finish() { st.ended = true; done(); }
@@ -368,7 +368,7 @@ const Drive = (() => {
     if (fy > -30 && fy < H) {
       for (let i = 0; i < 12; i++) { ctx.fillStyle = i % 2 ? '#111' : '#fff'; ctx.fillRect(RL + i * 7.33, fy - 8, 7.4, 8); }
       ctx.fillStyle = '#c8102e'; rr(RL - 30, fy - 52, RR - RL + 60, 28, 6); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🎄 MÅL 🎄', RC, fy - 32); ctx.textAlign = 'left';
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('MÅL', RC, fy - 32); ctx.textAlign = 'left';
     }
 
     drawScenery(sBot, sTop);
@@ -523,12 +523,12 @@ const Drive = (() => {
   function drawHud() {
     const p = st.p;
     ctx.fillStyle = 'rgba(10,30,22,.82)'; rr(10, 10, 140, 58, 12); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 30px sans-serif'; ctx.fillText(String(kmh(p.v)), 20, 47);
-    ctx.font = '12px sans-serif'; ctx.fillText('km/t', 20, 62);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 30px "Barlow Condensed", sans-serif'; ctx.fillText(String(kmh(p.v)), 20, 47);
+    ctx.font = '12px "Barlow Condensed", sans-serif'; ctx.fillText('km/t', 20, 62);
     const img = signImage('fart' + st.limit);
     if (img.complete) ctx.drawImage(img, 98, 16, 46, 46);
     ctx.fillStyle = 'rgba(10,30,22,.82)'; rr(W - 160, 10, 150, 58, 12); ctx.fill();
-    ctx.fillStyle = st.faults.length > 2 ? '#ff6b6b' : '#fff'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillStyle = st.faults.length > 2 ? '#ff6b6b' : '#fff'; ctx.font = 'bold 14px "Barlow Condensed", sans-serif';
     ctx.fillText(`Kjørefeil: ${st.faults.length} / 2`, W - 150, 32);
     ctx.fillStyle = '#fff';
     ctx.fillText(`Riktige svar: ${st.answers.filter(Boolean).length} / ${st.events.length}`, W - 150, 54);
@@ -540,7 +540,7 @@ const Drive = (() => {
     let ty = 110;
     for (const t of st.toasts) {
       ctx.globalAlpha = Math.min(1, t.t);
-      ctx.font = 'bold 15px sans-serif';
+      ctx.font = 'bold 15px "Barlow Condensed", sans-serif';
       const w = Math.min(W - 20, ctx.measureText(t.text).width + 26);
       ctx.fillStyle = t.color; rr((W - w) / 2, ty, w, 32, 10); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(t.text, W / 2, ty + 21, W - 30); ctx.textAlign = 'left';
@@ -577,7 +577,7 @@ const Drive = (() => {
       snow: Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: 30 + Math.random() * 50 })),
     };
     st.events = buildEvents();
-    toast('Kjør forsiktig! Gass med ⬆️, brems med ⬇️');
+    toast('Kjør forsiktig! Gass med pil opp, brems med pil ned');
     const down = (e) => { const k = KEYMAP[e.code]; if (k) { st.keys[k] = true; e.preventDefault(); } };
     const up = (e) => { const k = KEYMAP[e.code]; if (k) { st.keys[k] = false; e.preventDefault(); } };
     window.addEventListener('keydown', down);

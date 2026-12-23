@@ -85,7 +85,7 @@ const THEORY = {
     },
     {
       title: 'Når du alltid har vikeplikt',
-      img: { html: '<div class="icon-list">🅿️ Parkeringsplass<br>⛽ Bensinstasjon<br>🏡 Gårdsplass og avkjørsel<br>🚶 Fortau og gang- og sykkelveg<br>↔️ Feltskifte</div>' },
+      img: { html: '<ul class="facts"><li>Parkeringsplass</li><li>Bensinstasjon</li><li>Gårdsplass og avkjørsel</li><li>Fortau og gang- og sykkelveg</li><li>Feltskifte</li></ul>' },
       text: [
         'Kjører du ut fra parkeringsplass, bensinstasjon, gårdsplass, avkjørsel, fortau eller gang- og sykkelveg, har du vikeplikt for <b>alle</b> på vegen.',
         'Skifter du felt, har du vikeplikt for dem som er i feltet.',
@@ -153,7 +153,7 @@ const THEORY = {
     },
     {
       title: 'Bilbelte og barn',
-      img: { html: '<div class="icon-list">🧑‍✈️ Føreren har ansvar for passasjerer under 15 år<br>📏 Barn under 135 cm: godkjent barnesikring<br>🎈 Bakovervendt barnesete foran: bare med airbagen koblet ut</div>' },
+      img: { html: '<ul class="facts"><li>Føreren har ansvar for passasjerer under 15 år</li><li>Barn under 135 cm: godkjent barnesikring</li><li>Bakovervendt barnesete foran: bare med airbagen koblet ut</li></ul>' },
       text: [
         'Alle skal bruke bilbelte.',
         'Føreren har ansvaret for at passasjerer <b>under 15 år</b> er sikret.',
@@ -162,7 +162,7 @@ const THEORY = {
     },
     {
       title: 'Lys',
-      img: { html: '<div class="icon-list">💡 Lys på hele døgnet<br>🌙 Blend ned for møtende og forankjørende<br>🌫️ Tåkebaklys bare ved sterkt nedsatt sikt</div>' },
+      img: { html: '<ul class="facts"><li>Lys på hele døgnet</li><li>Blend ned for møtende og forankjørende</li><li>Tåkebaklys bare ved sterkt nedsatt sikt</li></ul>' },
       text: [
         'Det er påbudt med lys <b>hele døgnet</b>, hele året.',
         'Fjernlys skal ikke brukes når det kan blende andre, og heller ikke når du kjører tett bak noen.',
@@ -171,7 +171,7 @@ const THEORY = {
     },
     {
       title: 'Bil og utstyr',
-      img: { html: '<div class="icon-list">❄️ Vinterføre: minst 3 mm mønster<br>☀️ Ellers: minst 1,6 mm<br>🔺 Varseltrekant: påbudt<br>🦺 Refleksvest: påbudt</div>' },
+      img: { html: '<ul class="facts"><li>Vinterføre: minst 3 mm mønster</li><li>Ellers: minst 1,6 mm</li><li>Varseltrekant: påbudt</li><li>Refleksvest: påbudt</li></ul>' },
       text: [
         'Dekkene må ha minst <b>3 mm</b> mønsterdybde på vinterføre og <b>1,6 mm</b> ellers.',
         '<b>Varseltrekant</b> og <b>refleksvest</b> er påbudt. Førstehjelpsskrin er lurt, men ikke påbudt.',
@@ -189,7 +189,7 @@ const THEORY = {
     },
     {
       title: 'Ulykke',
-      img: { html: '<div class="icon-list">1️⃣ Sikre: nødblink, refleksvest, varseltrekant<br>2️⃣ Varsle: 110 brann · 112 politi · 113 ambulanse<br>3️⃣ Førstehjelp</div>' },
+      img: { html: '<ol class="facts"><li>Sikre: nødblink, refleksvest, varseltrekant</li><li>Varsle: 110 brann · 112 politi · 113 ambulanse</li><li>Førstehjelp</li></ol>' },
       text: [
         'Sikre ulykkesstedet først, så ikke flere blir skadet.',
         'Varsle nødetatene og gi livreddende førstehjelp. Alle har plikt til å hjelpe.',
@@ -209,7 +209,7 @@ const THEORY = {
   4: [
     {
       title: 'Slik kjører du',
-      img: { html: '<div class="icon-list">⬆️ / W: gass<br>⬇️ / S: brems (står du stille, rygger du ikke)<br>⬅️ ➡️ / A D: styr<br>📱 På mobil: knappene nederst på skjermen</div>' },
+      img: { html: '<ul class="facts"><li><kbd>↑</kbd> eller <kbd>W</kbd>: gass</li><li><kbd>↓</kbd> eller <kbd>S</kbd>: brems (står du stille, rygger du ikke)</li><li><kbd>←</kbd> <kbd>→</kbd> eller <kbd>A</kbd> <kbd>D</kbd>: styr</li><li>På mobil: knappene under kjørebildet</li></ul>' },
       text: [
         'Du kjører en tur gjennom en snødekt by og ut på landevegen.',
         'Underveis stopper spillet og stiller spørsmål om det du ser. Svar, og kjør så i tråd med svaret ditt.',
