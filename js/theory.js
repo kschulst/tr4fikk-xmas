@@ -49,7 +49,7 @@ const THEORY = {
       img: { html: `<div class="mark-grid"><div>${markingSVG('ledelinje')}<span>Ledelinje: korte streker, lange mellomrom</span></div><div>${markingSVG('varsellinje')}<span>Varsellinje: lange streker, korte mellomrom</span></div><div>${markingSVG('sperrelinje')}<span>Sperrelinje: skal ikke krysses</span></div><div>${markingSVG('vikelinje')}<span>Vikelinje: «haitenner», du har vikeplikt</span></div></div>` },
       text: [
         '<b>Gul</b> farge skiller trafikk i motsatt retning. <b>Hvit</b> skiller felt i samme retning og markerer kanten.',
-        '<b>Ledelinje</b>: vanlig midtlinje, kan krysses. <b>Varsellinje</b>: varsler sperrelinje eller farlig sted.',
+        '<b>Ledelinje</b>: vanlig midtlinje, kan krysses. <b>Varsellinje</b>: sikten framover er for kort til vanlig forbikjøring.',
         '<b>Sperrelinje</b>: du skal ikke kjøre over eller på den. Står det sperrelinje på din side ved siden av en varsellinje, gjelder sperrelinjen for deg.',
         '<b>Stopplinje</b> (bred hvit tverrlinje) og <b>vikelinje</b> (trekanter) viser hvor du skal stanse. Skraverte felt er <b>sperreområder</b>.',
       ],
@@ -69,7 +69,7 @@ const THEORY = {
       title: 'Venstresving',
       img: { crossing: { cars: [{ arm: 'S', color: '#d62828', label: 'Du', path: 'left' }, { arm: 'N', color: '#1d5fb4', label: 'A' }] } },
       text: [
-        'Skal du svinge til venstre, skal du <b>slippe fram møtende</b> trafikk.',
+        'Skal du svinge til venstre, kommer møtende fra høyre for deg. Høyreregelen gir deg derfor <b>vikeplikt for møtende</b>.',
         'Det gjelder også på grønt lys og på forkjørsveg.',
         'Hold hjulene rett mens du venter. Blir du dyttet bakfra, havner du da ikke ut i møtende trafikk.',
       ],
@@ -80,7 +80,7 @@ const THEORY = {
       text: [
         'Har du <b>vikepliktskilt</b> eller <b>stoppskilt</b>, viker du for trafikk fra begge sider.',
         'På <b>forkjørsveg</b> viker sidevegene for deg.',
-        'Rekkefølgen når noe sier ulike ting: <b>politiets tegn → trafikklys → skilt → trafikkreglene</b>.',
+        'Rekkefølgen når noe sier ulike ting: <b>politiets tegn → trafikklys → vikepliktskilt → trafikkreglene</b>.',
       ],
     },
     {
@@ -89,14 +89,14 @@ const THEORY = {
       text: [
         'Kjører du ut fra parkeringsplass, bensinstasjon, gårdsplass, avkjørsel, fortau eller gang- og sykkelveg, har du vikeplikt for <b>alle</b> på vegen.',
         'Skifter du felt, har du vikeplikt for dem som er i feltet.',
-        'Krysser du et sykkelfelt når du svinger, har du vikeplikt for syklende der.',
+        'Når du svinger, har du vikeplikt for gående og syklende som skal rett fram, for eksempel i sykkelfeltet.',
       ],
     },
     {
       title: 'Gående',
       img: { crossing: { cars: [{ arm: 'S', color: '#d62828', label: 'Du', y: 262 }], zebra: ['S'], peds: [{ arm: 'S', x: 196, y: 200 }], arms: ['N', 'S'] } },
       text: [
-        'Ved gangfelt skal du gi gående som er <b>ute i eller på vei ut i</b> gangfeltet mulighet til å gå over.',
+        'Ved gangfelt har du <b>vikeplikt</b> for gående som er <b>i gangfeltet eller på veg ut i det</b>.',
         'Når du svinger i kryss, skal du slippe over gående som krysser vegen du svinger inn på.',
         'Du skal ikke kjøre forbi en bil som har stanset foran et gangfelt. Den kan skjule en gående.',
       ],
@@ -171,9 +171,9 @@ const THEORY = {
     },
     {
       title: 'Bil og utstyr',
-      img: { html: '<ul class="facts"><li>Vinterføre: minst 3 mm mønster</li><li>Ellers: minst 1,6 mm</li><li>Varseltrekant: påbudt</li><li>Refleksvest: påbudt</li></ul>' },
+      img: { html: '<ul class="facts"><li>Vinterperioden: minst 3 mm mønster</li><li>Ellers: minst 1,6 mm</li><li>Varseltrekant: påbudt</li><li>Refleksvest: påbudt</li></ul>' },
       text: [
-        'Dekkene må ha minst <b>3 mm</b> mønsterdybde på vinterføre og <b>1,6 mm</b> ellers.',
+        'Dekkene må ha minst <b>3 mm</b> mønsterdybde i vinterperioden (1. november til etter påske, lenger i Nord-Norge) og <b>1,6 mm</b> ellers.',
         '<b>Varseltrekant</b> og <b>refleksvest</b> er påbudt. Førstehjelpsskrin er lurt, men ikke påbudt.',
         'Bilen med ABS: ved nødbrems trår du pedalen helt inn, holder den der og styrer unna.',
       ],
@@ -183,7 +183,7 @@ const THEORY = {
       img: { html: '<div class="timeline"><span>15 år<br><small>trafikalt grunnkurs</small></span><span>16 år<br><small>øvelseskjøring</small></span><span>18 år<br><small>førerprøve</small></span><span>+2 år<br><small>prøvetid</small></span></div>' },
       text: [
         '<b>Trafikalt grunnkurs</b> må være fullført før øvelseskjøring.',
-        'Øvelseskjøring fra <b>16 år</b>. Ledsageren må være minst <b>25 år</b> og ha hatt førerkort for klassen sammenhengende i <b>5 år</b>. Bilen skal ha <b>L-skilt</b> bak.',
+        'Øvelseskjøring fra <b>16 år</b>. Ledsageren må være minst <b>25 år</b> og ha hatt førerett for klassen uavbrutt de siste <b>5 årene</b>. Bilen skal ha <b>L-skilt</b> bak.',
         'Førerkort for bil kan tas fra <b>18 år</b>. Den første <b>2 år</b> er prøvetid, og da teller prikker dobbelt.',
       ],
     },

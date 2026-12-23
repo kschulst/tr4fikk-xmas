@@ -75,12 +75,13 @@ const SIGNS = {
   },
   sluttForkjorsvei: {
     name: 'Slutt på forkjørsveg',
-    svg: () => `<rect x="17" y="17" width="66" height="66" transform="rotate(45 50 50)" fill="#fff" stroke="#333" stroke-width="1.5"/>
-      <rect x="29" y="29" width="42" height="42" transform="rotate(45 50 50)" fill="${YELLOW}"/>
-      <line x1="25" y1="75" x2="75" y2="25" stroke="#222" stroke-width="9"/>
-      <line x1="19" y1="69" x2="69" y2="19" stroke="#222" stroke-width="2"/>
-      <line x1="31" y1="81" x2="81" y2="31" stroke="#222" stroke-width="2"/>`,
+    // Norsk skilt 208: én bred svart skråstolpe, svart kant rundt det gule feltet
+    svg: () => `<defs><clipPath id="c208"><polygon points="50,4 96,50 50,96 4,50"/></clipPath></defs>
+      <rect x="17" y="17" width="66" height="66" transform="rotate(45 50 50)" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="29" y="29" width="42" height="42" transform="rotate(45 50 50)" fill="${YELLOW}" stroke="#111" stroke-width="1.6"/>
+      <line x1="20" y1="80" x2="80" y2="20" stroke="#111" stroke-width="13" clip-path="url(#c208)"/>`,
   },
+
   innkjoringForbudt: {
     name: 'Innkjøring forbudt',
     svg: () => `<circle cx="50" cy="50" r="47" fill="${RED}" stroke="#fff" stroke-width="2"/>

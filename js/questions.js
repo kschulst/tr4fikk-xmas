@@ -10,7 +10,7 @@ const QUESTIONS = {
       q: 'Hva krever dette skiltet av deg?',
       img: { sign: 'stopp' },
       opts: [
-        ['Full stans ved stopplinjen (eller der du får oversikt hvis linje mangler), og vikeplikt for trafikk fra begge sider', true],
+        ['Full stans ved stopplinjen (eller så nær den kryssende vegen som mulig hvis linje mangler), og vikeplikt for trafikk fra begge sider', true],
         ['Sett ned farten til gangfart og kjør hvis veien er fri', false],
         ['Stans bare hvis det kommer trafikk', false],
         ['Full stans, men deretter har du forkjørsrett', false],
@@ -18,7 +18,7 @@ const QUESTIONS = {
         ['Full stans og vikeplikt bare for trafikk fra høyre', false],
         ['Stans bare når trafikklyset er rødt', false],
       ],
-      explain: 'Stoppskiltet krever full stans selv om veien ser fri ut. Stans ved stopplinjen, eller der du får oversikt over den kryssende vegen hvis det ikke er stopplinje. Deretter har du vikeplikt for trafikk fra begge sider.',
+      explain: 'Stoppskiltet krever full stans selv om veien ser fri ut. Stans foran og inntil stopplinjen, eller så nær den kryssende vegen som mulig hvis det ikke er stopplinje. Deretter har du vikeplikt for trafikk fra begge sider.',
     },
     {
       q: 'Du ser dette skiltet foran et kryss. Hva gjelder?',
@@ -46,7 +46,7 @@ const QUESTIONS = {
         ['Høyreregelen gjelder i alle kryss framover', false],
         ['Parkering er tillatt langs vegen', false],
       ],
-      explain: 'Forkjørsveg betyr at kjørende fra sidevegene har vikeplikt for deg. Du må likevel slippe fram møtende når du svinger til venstre, og være forberedt på at andre gjør feil.',
+      explain: 'Forkjørsveg betyr at kjørende fra sidevegene har vikeplikt for deg. Når du svinger til venstre, har du likevel vikeplikt for møtende etter høyreregelen. Vær også forberedt på at andre gjør feil.',
     },
     {
       q: 'Du passerer dette skiltet. Hva gjelder i neste kryss uten andre skilt?',
@@ -96,7 +96,7 @@ const QUESTIONS = {
       q: 'Hva betyr dette skiltet?',
       img: { sign: 'stansForbudt' },
       opts: [
-        ['Stans forbudt: du kan ikke stanse, heller ikke kort for av- og påstigning (unntatt når trafikken krever det, f.eks. i kø)', true],
+        ['Stans forbudt: du kan ikke stanse, heller ikke kort for av- og påstigning', true],
         ['Parkering forbudt, men av- og påstigning er lov', false],
         ['Stans forbudt bare for lastebiler', false],
         ['Kryss med vikeplikt', false],
@@ -194,7 +194,7 @@ const QUESTIONS = {
       q: 'Hva betyr en gul midtlinje med lange streker og korte mellomrom?',
       img: { marking: 'varsellinje' },
       opts: [
-        ['Varsellinje: varsler om sperrelinje eller farlig sted. Den kan krysses, men vær ekstra forsiktig', true],
+        ['Varsellinje: sikten framover er for kort til vanlig forbikjøring. Den kan krysses, men vær ekstra forsiktig', true],
         ['Ledelinje: helt vanlig midtlinje', false],
         ['Sperrelinje', false],
         ['Kollektivfelt', false],
@@ -202,7 +202,7 @@ const QUESTIONS = {
         ['Forbikjøring er alltid trygg her', false],
         ['Vegen blir smalere enn ett felt', false],
       ],
-      explain: 'Ledelinje har korte streker og lange mellomrom. Varsellinje har lange streker og korte mellomrom og varsler om sperrelinje eller et farlig sted.',
+      explain: 'Ledelinje har korte streker og lange mellomrom. Varsellinje har lange streker og korte mellomrom. Gul varsellinje betyr at sikten framover er for kort til vanlig forbikjøring, og den kommer ofte før en sperrelinje.',
     },
     {
       q: 'Hva betyr trekantene («haitennene») tvers over feltet ditt?',
@@ -319,7 +319,7 @@ const QUESTIONS = {
         ['Du kan svinge først fordi du er nærmest midten', false],
         ['Bil A må stanse helt', false],
       ],
-      explain: 'Den som svinger til venstre skal slippe fram møtende trafikk. Høyreregelen gjelder mellom biler fra forskjellige veger, ikke mellom deg og møtende.',
+      explain: 'Når du svinger til venstre, krysser du kjørebanen til den møtende, og den møtende kommer da fra høyre for deg. Høyreregelen gir deg derfor vikeplikt.',
     },
     {
       q: 'Du har vikepliktskilt. Bil A kommer fra venstre på vegen du skal krysse. Hvem må vike?',
@@ -348,7 +348,7 @@ const QUESTIONS = {
         ['Alle tre må stanse helt', false],
         ['B kan kjøre samtidig med deg siden dere ikke krysser hverandre', false],
       ],
-      explain: 'B har vikepliktskilt og må vike for alle på forkjørsvegen. Mellom deg og A gjelder at du som svinger til venstre slipper fram møtende.',
+      explain: 'B har vikepliktskilt og må vike for alle på forkjørsvegen. Mellom deg og A gjelder høyreregelen: når du svinger til venstre, kommer A fra høyre for deg.',
     },
     {
       q: 'I hvilke situasjoner har du vikeplikt for kjørende på vegen du kjører ut på? Velg alle riktige.',
@@ -368,7 +368,7 @@ const QUESTIONS = {
       q: 'Når har du vikeplikt for en gående ved et gangfelt uten trafikklys?',
       img: { crossing: { cars: [{ arm: 'S', color: '#d62828', label: 'Du', y: 262 }], zebra: ['S'], peds: [{ arm: 'S', x: 196, y: 200 }], arms: ['N', 'S'] } },
       opts: [
-        ['Når den gående er ute i gangfeltet eller er på vei ut i det', true],
+        ['Når den gående er i gangfeltet eller er på veg ut i det', true],
         ['Først når den gående har kommet midt i vegen', false],
         ['Bare hvis det står et fareskilt for gangfelt', false],
         ['Aldri – den gående må vente til vegen er fri', false],
@@ -376,7 +376,7 @@ const QUESTIONS = {
         ['Bare i tettbygd strøk', false],
         ['Bare når fartsgrensen er 50 km/t eller lavere', false],
       ],
-      explain: 'Du skal gi gående som er ute i gangfeltet eller på vei ut i det mulighet til å gå over. Hold derfor lav fart når du nærmer deg et gangfelt.',
+      explain: 'Ved gangfelt uten trafikklys eller politi har du vikeplikt for gående som er i gangfeltet eller er på veg ut i det. Hold derfor lav fart når du nærmer deg et gangfelt.',
     },
     {
       q: 'Du skal svinge til høyre. En gående går over vegen du skal svinge inn i, rett etter krysset. Hva gjelder?',
@@ -396,7 +396,7 @@ const QUESTIONS = {
       q: 'Du skal svinge til høyre. En syklist i sykkelfeltet til høyre for deg skal rett fram. Hva gjelder?',
       img: { crossing: { cars: [{ arm: 'S', color: '#d62828', label: 'Du', path: 'right' }, { arm: 'S', color: '#2a9d8f', label: 'S', bike: true, y: 214 }], bikeLane: ['S'] } },
       opts: [
-        ['Du har vikeplikt for syklisten fordi du krysser sykkelfeltet', true],
+        ['Du har vikeplikt for syklisten fordi du svinger og syklisten skal rett fram', true],
         ['Syklisten har vikeplikt fordi du er en bil', false],
         ['Syklisten har vikeplikt fordi du blinker', false],
         ['Du kan svinge først fordi syklisten er bak deg', false],
@@ -404,7 +404,7 @@ const QUESTIONS = {
         ['Ingen har vikeplikt i sykkelfelt', false],
         ['Du har vikeplikt bare for barn på sykkel', false],
       ],
-      explain: 'Sykkelfeltet er et eget kjørefelt. Når du krysser det, har du vikeplikt for syklende i feltet. Sjekk speil og blindsone.',
+      explain: 'Den som svinger har vikeplikt for gående og syklende som skal rett fram. Sjekk speil og blindsone før du svinger over sykkelfeltet.',
     },
     {
       q: 'Hva er riktig om kjøring i rundkjøring? Velg alle riktige.',
@@ -474,17 +474,17 @@ const QUESTIONS = {
         ['Den møtende har vikeplikt fordi du kommer fra høyre', false],
         ['Du må rygge ut av krysset', false],
       ],
-      explain: 'Grønt lys betyr at du kan kjøre, men vikepliktreglene gjelder fortsatt. Venstresvingende slipper fram møtende.',
+      explain: 'Grønt lys betyr at du kan kjøre, men vikepliktreglene gjelder fortsatt. Når du svinger til venstre, kommer den møtende fra høyre for deg, og høyreregelen gir deg vikeplikt.',
     },
     {
       q: 'Hvilken rekkefølge gjelder når signaler og regler sier forskjellige ting?',
       opts: [
-        ['Politiets tegn → trafikklys → skilt → trafikkreglene (som høyreregelen)', true],
-        ['Trafikklys → politiets tegn → skilt → trafikkreglene', false],
-        ['Skilt → trafikklys → politiets tegn → trafikkreglene', false],
-        ['Trafikkreglene → skilt → trafikklys → politiets tegn', false],
-        ['Politiets tegn → skilt → trafikklys → trafikkreglene', false],
-        ['Trafikklys → skilt → trafikkreglene → politiets tegn', false],
+        ['Politiets tegn → trafikklys → vikepliktskilt → trafikkreglene (som høyreregelen)', true],
+        ['Trafikklys → politiets tegn → vikepliktskilt → trafikkreglene', false],
+        ['Vikepliktskilt → trafikklys → politiets tegn → trafikkreglene', false],
+        ['Trafikkreglene → vikepliktskilt → trafikklys → politiets tegn', false],
+        ['Politiets tegn → vikepliktskilt → trafikklys → trafikkreglene', false],
+        ['Trafikklys → vikepliktskilt → trafikkreglene → politiets tegn', false],
         ['Det som er nærmest deg, gjelder alltid', false],
       ],
       explain: 'Politiets tegn går foran trafikklys, trafikklys foran skilt, og skilt foran de generelle trafikkreglene.',
@@ -573,9 +573,9 @@ const QUESTIONS = {
       explain: 'En kollisjonspute som blåses opp mot et bakovervendt barnesete kan skade barnet alvorlig. Puta må være koblet ut.',
     },
     {
-      q: 'Hva er minste lovlige mønsterdybde på dekkene til en personbil på vinterføre?',
+      q: 'Hva er minste lovlige mønsterdybde på dekkene til en personbil i vinterperioden?',
       opts: [['3 mm', true], ['1 mm', false], ['1,6 mm', false], ['2 mm', false], ['4 mm', false], ['5 mm', false], ['Det finnes ikke noe krav', false]],
-      explain: 'På vinterføre er kravet minst 3 mm. Ellers er kravet 1,6 mm.',
+      explain: 'I vinterperioden (1. november til første søndag etter 2. påskedag, i Nordland, Troms og Finnmark 16. oktober til 30. april) er kravet minst 3 mm. Resten av året er kravet 1,6 mm.',
     },
     {
       q: 'Hvilket utstyr er påbudt å ha i en personbil? Velg alle riktige.',
@@ -590,7 +590,7 @@ const QUESTIONS = {
         ['Eleven må være minst 16 år', true],
         ['Eleven må ha fullført trafikalt grunnkurs', true],
         ['Ledsageren må være minst 25 år', true],
-        ['Ledsageren må ha hatt førerkort for klasse B sammenhengende i minst 5 år', true],
+        ['Ledsageren må ha hatt førerett for klasse B uavbrutt de siste 5 årene', true],
         ['Bilen skal være merket med L-skilt bak', true],
         ['Ledsageren må være forelder eller foresatt', false],
         ['Ledsageren må være minst 21 år', false],
@@ -641,7 +641,7 @@ const QUESTIONS = {
         ['Aldri utenfor tettbygd strøk', false],
         ['Bare når det regner', false],
       ],
-      explain: 'Fjernlys skal ikke brukes når det kan blende andre, verken møtende, forankjørende eller trafikk på veg, bane eller vann ved siden av.',
+      explain: 'Fjernlys må ikke brukes slik at andre trafikanter blir blendet, enten de kommer imot eller kjører foran deg. Det samme gjelder ved møte med tog, sporvogn eller båt langs vegen.',
     },
     {
       q: 'Når kan du bruke tåkebaklys?',
@@ -704,7 +704,7 @@ const QUESTIONS = {
       q: 'Når er det tillatt å kjøre forbi på høyre side? Velg alle riktige.',
       multi: true,
       opts: [
-        ['Når kjøretøyet foran har gitt tegn til venstresving og lagt seg til venstre', true],
+        ['Når kjøretøyet foran svinger til venstre eller tydelig forbereder slik sving', true],
         ['Når du kjører forbi en sporvogn (trikk) som går midt i vegen', true],
         ['Når bilen foran kjører under fartsgrensen', false],
         ['Når vegskulderen er bred nok', false],
@@ -731,7 +731,7 @@ const QUESTIONS = {
     {
       q: 'Hvor stor sideavstand anbefales når du kjører forbi en syklist?',
       opts: [['Minst 1,5 meter, og mer i høy fart', true], ['20 cm', false], ['50 cm', false], ['1 meter uansett fart', false], ['Det holder at speilet ikke treffer', false], ['5 meter', false], ['Ingen anbefaling', false]],
-      explain: 'Statens vegvesen anbefaler minst 1,5 meter. Du må ikke krysse sperrelinje for å få plass. Vent heller.',
+      explain: 'Det anbefales minst 1,5 meter. Du må ikke krysse sperrelinje for å få plass. Vent heller.',
     },
     {
       q: 'En medisin har rød varseltrekant på pakningen. Hva betyr det?',
@@ -761,7 +761,7 @@ const QUESTIONS = {
         ['Kjører over i motgående felt rundt fotgjengeren', false],
         ['Stanser midt i gangfeltet', false],
       ],
-      explain: 'Du skal gi gående som er i eller på vei ut i gangfeltet mulighet til å gå over. Stans før gangfeltet, ikke i det.',
+      explain: 'Du har vikeplikt for gående som er i gangfeltet eller er på veg ut i det. Stans før gangfeltet, ikke i det.',
     },
     stopp: {
       q: 'Du nærmer deg et kryss med stoppskilt. Du ser ingen andre biler. Hva gjør du?',
@@ -827,7 +827,7 @@ const QUESTIONS = {
         ['Blinker til venstre', false],
         ['Kjører opp på fortauet i full fart', false],
       ],
-      explain: 'Gi fri veg for utrykningskjøretøy. Hold til høyre og senk farten (helst under 30 km/t) til ambulansen har passert.',
+      explain: 'Du skal gi fri veg for utrykningskjøretøy med blått blinklys, og om nødvendig stanse. Hold til høyre og senk farten godt til ambulansen har passert.',
     },
     buss: {
       q: 'Bussen ved holdeplassen blinker til venstre for å kjøre ut. Fartsgrensen er 50. Hva gjelder?',
