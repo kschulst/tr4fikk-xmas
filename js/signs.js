@@ -28,7 +28,7 @@ function child(x, y, s = 1) {
 }
 
 const faresBase = (inner) =>
-  `<polygon points="50,6 96,88 4,88" fill="${YELLOW}" stroke="${RED}" stroke-width="9" stroke-linejoin="round"/>${inner}`;
+  `<polygon points="50,6 96,88 4,88" fill="#fff" stroke="${RED}" stroke-width="9" stroke-linejoin="round"/>${inner}`;
 
 function arcArrow(cx, cy, r, a0, a1) {
   // Bue mot klokka på skjermen (vinkler i grader, 0 = høyre, positiv = mot klokka)
@@ -111,8 +111,8 @@ const SIGNS = {
   pabudtHoyre: {
     name: 'Påbudt kjøreretning',
     svg: () => `<circle cx="50" cy="50" r="47" fill="${BLUE}" stroke="#fff" stroke-width="2"/>
-      <path d="M38 80 L38 52 Q38 40 50 40 L62 40" stroke="#fff" stroke-width="10" fill="none"/>
-      <polygon points="60,26 80,40 60,54" fill="#fff"/>`,
+      <rect x="20" y="45" width="40" height="10" fill="#fff"/>
+      <polygon points="56,30 80,50 56,70" fill="#fff"/>`,
   },
   gangfelt: {
     name: 'Gangfelt',
@@ -123,7 +123,7 @@ const SIGNS = {
   },
   fareGangfelt: {
     name: 'Fare for gangfelt',
-    svg: () => faresBase(`<g fill="#111"><rect x="27" y="76" width="7" height="5"/><rect x="38" y="76" width="7" height="5"/><rect x="49" y="76" width="7" height="5"/><rect x="60" y="76" width="7" height="5"/><rect x="71" y="76" width="5" height="5"/></g>${person(50, 62, 0.95)}`),
+    svg: () => faresBase(`<g fill="#111"><polygon points="25,69 32,69 27,81 20,81"/><polygon points="39,69 45,69 43,81 36,81"/><polygon points="55,69 61,69 64,81 57,81"/><polygon points="68,69 75,69 80,81 73,81"/></g>${person(50, 63, 1.3)}`),
   },
   fareElg: {
     name: 'Elg',
@@ -137,7 +137,7 @@ const SIGNS = {
   },
   fareBarn: {
     name: 'Barn',
-    svg: () => faresBase(`${child(41, 70, 1.1)}${child(59, 72, 0.9)}`),
+    svg: () => faresBase(`${person(42, 66, 1.1)}${child(60, 72, 0.95)}`),
   },
   annenFare: {
     name: 'Annen fare',
@@ -203,10 +203,10 @@ function markingSVG(kind) {
   if (kind === 'sperrelinje') m = `<rect x="0" y="62" width="320" height="6" fill="${YELLOW}"/>`;
   if (kind === 'sperreVarsel') m = `<rect x="0" y="58" width="320" height="5" fill="${YELLOW}"/>` +
     (() => { let s = ''; for (let x = 0; x < 320; x += 72) s += `<rect x="${x}" y="67" width="54" height="5" fill="${YELLOW}"/>`; return s; })();
-  if (kind === 'kantlinje') m = dash(18, 54, YELLOW);
+  if (kind === 'kantlinje') m = dash(18, 54, '#fff');
   if (kind === 'vikelinje') {
     m = dash(18, 54);
-    for (let y = 70; y < 104; y += 11) m += `<polygon points="250,${y} 250,${y + 9} 262,${y + 4.5}" fill="#fff"/>`;
+    for (let y = 70; y < 104; y += 11) m += `<polygon points="262,${y} 262,${y + 9} 250,${y + 4.5}" fill="#fff"/>`;
     m += `<text x="214" y="16" font-size="12" fill="#333">kjøreretning →</text>`;
   }
   if (kind === 'stopplinje') {

@@ -7,7 +7,7 @@ const THEORY = {
       title: 'Skiltgruppene',
       img: { signs: ['fareElg', 'vikeplikt', 'fart50', 'rundkjoring', 'gangfelt'] },
       text: [
-        '<b>Fareskilt</b>: trekant med rød kant og gul bunn. De varsler om fare lenger fram.',
+        '<b>Fareskilt</b>: trekant med rød kant og hvit bunn. De varsler om fare lenger fram.',
         '<b>Vikepliktskilt</b>: egne former, som stopp (åttekant), vikeplikt (trekant med spissen ned) og forkjørsveg (gul rute).',
         '<b>Forbudsskilt</b>: runde med rød kant, f.eks. fartsgrense og innkjøring forbudt.',
         '<b>Påbudsskilt</b>: runde og blå med hvitt symbol. De sier hva du <i>skal</i> gjøre.',
