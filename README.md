@@ -1,0 +1,26 @@
+# Tr4fikk Xmas
+
+Julespill om norske trafikkregler. Spilleren kan vinne opptil 4 kjøretimer, én per del:
+
+1. Skilt og oppmerking (teori + quiz)
+2. Vikeplikt og kryss (teori + quiz)
+3. Fart, sikkerhet og ansvar (teori + quiz)
+4. Prøvekjøring: ovenfra-og-ned kjørespill med spørsmål om trafikkbildet underveis
+
+Statisk side uten byggesteg. Åpne `index.html` eller server mappa med en hvilken som helst webserver.
+
+## Innstillinger
+
+Øverst i `js/app.js` (`CONFIG`): navn, avsender, antall forsøk, krav for å bestå og sekunder per spørsmål.
+
+## Nullstille
+
+Fremdriften lagres i nettleserens `localStorage`. Legg til `?nullstill` i adressen for å starte på nytt.
+
+## Filer
+
+- `js/signs.js`: skilt, oppmerking, trafikklys og kryssdiagrammer som SVG
+- `js/questions.js`: spørsmålsbanken
+- `js/theory.js`: teorikortene
+- `js/drive.js`: kjørespillet
+- `js/app.js`: flyt, quiz og gavekort
