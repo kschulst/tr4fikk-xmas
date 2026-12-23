@@ -85,11 +85,11 @@ function renderLetter() {
   show(`
     <section class="letter card">
       <h1 class="title small">Kjære ${CONFIG.name}</h1>
-      <p>I pakken ligger <b>opptil 4 kjøretimer</b> hos trafikkskolen. Men du må vinne dem selv.</p>
-      <div class="prize-row">${STAGES.map((s) => `<div class="prize"><span>${s.icon}</span><small>${s.title}</small><b>1 kjøretime</b></div>`).join('')}</div>
+      <p>Gaven din er delt i <b>4 hemmelige deler</b>, og du må vinne dem selv. Hva gaven er, får du først vite når du er ferdig med alle fire delene.</p>
+      <div class="prize-row">${STAGES.map((s) => `<div class="prize"><span>${s.icon}</span><small>${s.title}</small><b>❓ 1 gavedel</b></div>`).join('')}</div>
       <p>Hver del starter med teori med bilder og forklaringer. Så kommer en prøve. Spørsmålene har mange svaralternativer, noen har flere riktige svar, og du har ${CONFIG.secondsPerQuestion} sekunder på hvert.</p>
       <ul>
-        <li>Teoriprøvene: ${CONFIG.perQuiz} spørsmål, minst <b>${CONFIG.passQuiz} riktige</b> for å vinne kjøretimen.</li>
+        <li>Teoriprøvene: ${CONFIG.perQuiz} spørsmål, minst <b>${CONFIG.passQuiz} riktige</b> for å vinne gavedelen.</li>
         <li>Prøvekjøringen: du styrer bilen selv og svarer på spørsmål underveis. Høyst <b>${CONFIG.driveMaxFaults} kjørefeil</b> og minst <b>${CONFIG.drivePass} av 11</b> riktige.</li>
         <li>Du har <b>${CONFIG.attempts} forsøk</b> på hver del. Les teorien godt først!</li>
       </ul>
@@ -107,14 +107,14 @@ function renderHub() {
     <section class="hub">
       <header class="hub-head">
         <h1 class="title small">Tr4fikk Xmas</h1>
-        <div class="score">🎁 ${won()} av 4 kjøretimer vunnet</div>
+        <div class="score">🎁 ${won()} av 4 gavedeler vunnet</div>
       </header>
       <div class="stages">
         ${STAGES.map((s) => {
           const st = state.stages[s.id];
           const lock = !unlocked(s.id);
           let status = `${left(s.id)} av ${CONFIG.attempts} forsøk igjen`;
-          if (st.passed) status = '✅ Kjøretime vunnet!';
+          if (st.passed) status = '✅ Gavedel vunnet!';
           else if (left(s.id) <= 0) status = '❌ Ingen forsøk igjen';
           if (lock) status = '🔒 Fullfør forrige del først';
           return `<article class="stage ${lock ? 'locked' : ''} ${st.passed ? 'won' : ''}">
@@ -133,13 +133,13 @@ function renderHub() {
         }).join('')}
       </div>
       <div class="hub-foot">
-        ${allDone ? `<button class="primary big" id="cert">🎁 Se gavekortet</button>` : `<button class="ghost" id="cert">Gavekortet så langt</button>`}
+        ${allDone ? `<button class="primary big" id="cert">🎁 Åpne gaven</button>` : `<p class="status">🔒 Gaven åpnes når alle fire delene er ferdige.</p>`}
       </div>
     </section>`);
   app.querySelectorAll('[data-theory]').forEach((b) => (b.onclick = () => renderTheory(+b.dataset.theory, false)));
   app.querySelectorAll('[data-start]').forEach((b) => (b.onclick = () => renderTheory(+b.dataset.start, true)));
   app.querySelectorAll('[data-practice]').forEach((b) => (b.onclick = () => startStage(+b.dataset.practice, true)));
-  $('#cert').onclick = renderCertificate;
+  if (allDone) $('#cert').onclick = renderCertificate;
 }
 
 // ---------- Teori ----------
@@ -290,10 +290,10 @@ function resultScreen(id, pass, practice, detail) {
   show(`
     <section class="card center result ${pass ? 'pass' : 'fail'}">
       <div class="result-icon">${pass ? '🎉' : '😬'}</div>
-      <h2>${practice ? (pass ? 'Bestått (øving)' : 'Ikke bestått (øving)') : pass ? 'Gratulerer! Du vant 1 kjøretime!' : 'Ikke bestått denne gangen'}</h2>
+      <h2>${practice ? (pass ? 'Bestått (øving)' : 'Ikke bestått (øving)') : pass ? 'Gratulerer! Du vant en gavedel!' : 'Ikke bestått denne gangen'}</h2>
       ${detail}
-      ${!practice && !pass ? `<p>${left(id) > 0 ? `Du har <b>${left(id)}</b> forsøk igjen. Les teorien en gang til før neste forsøk.` : 'Du har brukt opp forsøkene på denne delen. Kjøretimen for denne delen er tapt, men du kan fortsatt øve.'}</p>` : ''}
-      ${!practice && pass ? `<p>🎁 Totalt vunnet: <b>${won()} av 4</b> kjøretimer.</p>` : ''}
+      ${!practice && !pass ? `<p>${left(id) > 0 ? `Du har <b>${left(id)}</b> forsøk igjen. Les teorien en gang til før neste forsøk.` : 'Du har brukt opp forsøkene på denne delen. Gavedelen for denne delen er tapt, men du kan fortsatt øve.'}</p>` : ''}
+      ${!practice && pass ? `<p>🎁 Totalt vunnet: <b>${won()} av 4</b> gavedeler.</p>` : ''}
       <div class="nav">
         <button class="primary" id="hub">Til oversikten</button>
         ${!practice && !pass && left(id) > 0 ? `<button class="ghost" id="again">📖 Teori og nytt forsøk</button>` : ''}
@@ -366,6 +366,7 @@ function runDrive(practice) {
 
 // ---------- Gavekort ----------
 function renderCertificate() {
+  if (!STAGES.every((s) => finished(s.id))) return renderHub();
   const n = won();
   const date = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
   show(`
@@ -385,7 +386,7 @@ function renderCertificate() {
         <button class="ghost" id="hub">← Oversikt</button>
         <button class="primary" id="print">🖨️ Skriv ut / lagre som PDF</button>
       </div>
-      ${n === 0 ? '<p class="center noprint">Ingen kjøretimer vunnet ennå. Gå tilbake og prøv!</p>' : ''}
+      ${n === 0 ? '<p class="center noprint">Du vant ingen kjøretimer denne gangen, men du kan fortsatt øve på alle delene.</p>' : ''}
     </section>`);
   if (n > 0) confetti();
   $('#hub').onclick = renderHub;

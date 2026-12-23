@@ -1,6 +1,6 @@
 # Tr4fikk Xmas
 
-Julespill om norske trafikkregler. Spilleren kan vinne opptil 4 kjøretimer, én per del:
+Julespill om norske trafikkregler. Spilleren vinner én hemmelig gavedel per del, og gaven vises først når alle delene er ferdige:
 
 1. Skilt og oppmerking (teori + quiz)
 2. Vikeplikt og kryss (teori + quiz)
