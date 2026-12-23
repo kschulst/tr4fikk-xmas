@@ -11,7 +11,7 @@ Statisk side uten byggesteg. Åpne `index.html` eller server mappa med en hvilke
 
 ## Innstillinger
 
-Øverst i `js/app.js` (`CONFIG`): navn, avsender, antall forsøk, krav for å bestå og sekunder per spørsmål.
+Øverst i `js/app.js` (`CONFIG`): navn, avsender, antall forsøk og krav for å bestå.
 
 ## Nullstille
 

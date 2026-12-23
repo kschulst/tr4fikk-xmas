@@ -7,7 +7,6 @@ const CONFIG = {
   attempts: 3,          // forsøk per del
   perQuiz: 10,          // spørsmål per teoriprøve
   passQuiz: 8,          // riktige som kreves for å bestå teoriprøven
-  secondsPerQuestion: 45,
   drivePass: 8,         // riktige svar som kreves på prøvekjøringen (av 11)
   driveMaxFaults: 2,    // flest tillatte kjørefeil
 };
@@ -116,7 +115,7 @@ function renderLetter() {
       <h1 class="title small">Kjære ${CONFIG.name}</h1>
       <p>Gaven din er delt i <b>4 hemmelige deler</b>, og du må vinne dem selv. Hva gaven er, får du først vite når du er ferdig med alle fire delene.</p>
       <div class="prize-row">${STAGES.map((s) => `<div class="prize">${signSVG(s.sign, 46)}<small>${s.title}</small><b>Gavedel ?</b></div>`).join('')}</div>
-      <p>Hver del starter med teori med bilder og forklaringer. Så kommer en prøve. Spørsmålene har mange svaralternativer, noen har flere riktige svar, og du har ${CONFIG.secondsPerQuestion} sekunder på hvert.</p>
+      <p>Hver del starter med teori med bilder og forklaringer. Så kommer en prøve. Spørsmålene har mange svaralternativer, noen har flere riktige svar. Ta den tiden du trenger.</p>
       <ul>
         <li>Teoriprøvene: ${CONFIG.perQuiz} spørsmål, minst <b>${CONFIG.passQuiz} riktige</b> for å vinne gavedelen.</li>
         <li>Prøvekjøringen: du styrer bilen selv og svarer på spørsmål underveis. Høyst <b>${CONFIG.driveMaxFaults} kjørefeil</b> og minst <b>${CONFIG.drivePass} av 11</b> riktige.</li>
@@ -226,7 +225,7 @@ function confirmStart(id) {
       <p>Dette er forsøk <b>${state.stages[id].attempts + 1} av ${CONFIG.attempts}</b>. Forsøket teller fra du trykker start.</p>
       ${id === 4
         ? `<p>Krav: høyst ${CONFIG.driveMaxFaults} kjørefeil, ingen kollisjon og minst ${CONFIG.drivePass} av 11 riktige svar.</p>`
-        : `<p>Krav: minst ${CONFIG.passQuiz} av ${CONFIG.perQuiz} riktige. ${CONFIG.secondsPerQuestion} sekunder per spørsmål.</p>`}
+        : `<p>Krav: minst ${CONFIG.passQuiz} av ${CONFIG.perQuiz} riktige.</p>`}
       <div class="nav"><button class="ghost" id="no">Ikke ennå</button><button class="primary" id="yes">Start!</button></div>
     </section>`);
   $('#no').onclick = renderHub;
@@ -244,8 +243,7 @@ function renderQuestion(container, q, meta, onDone) {
   const letters = 'ABCDEFGHIJ';
   container.innerHTML = `
     <div class="quiz card">
-      <div class="qhead"><span>${meta.label}</span><span class="timer">${icon('clock')} <span id="timer">${CONFIG.secondsPerQuestion}</span></span></div>
-      <div class="tbar"><div id="tbar"></div></div>
+      <div class="qhead"><span>${meta.label}</span></div>
       ${q.img ? `<div class="qimg">${renderImage(q.img)}</div>` : ''}
       <h2 class="qtext">${q.q}</h2>
       <p class="qhint">${q.multi ? 'Velg <b>alle</b> svar som er riktige' : 'Velg ett svar'}</p>
@@ -264,22 +262,9 @@ function renderQuestion(container, q, meta, onDone) {
     submit.disabled = chosen.size === 0;
   }));
 
-  let tLeft = CONFIG.secondsPerQuestion;
-  clearTimer();
-  activeTimer = setInterval(() => {
-    tLeft--;
-    const el = $('#timer', container);
-    if (!el) return clearTimer();
-    el.textContent = tLeft;
-    el.parentNode.classList.toggle('low', tLeft <= 10);
-    $('#tbar', container).style.width = `${(tLeft / CONFIG.secondsPerQuestion) * 100}%`;
-    if (tLeft <= 0) finish(true);
-  }, 1000);
-
-  function finish(timeout) {
-    clearTimer();
+  function finish() {
     const correct = new Set(q.opts.map((o, i) => (o[1] ? i : -1)).filter((i) => i >= 0));
-    const ok = !timeout && correct.size === chosen.size && [...correct].every((i) => chosen.has(i));
+    const ok = correct.size === chosen.size && [...correct].every((i) => chosen.has(i));
     btns.forEach((b) => {
       const i = +b.dataset.i;
       b.disabled = true;
@@ -289,7 +274,7 @@ function renderQuestion(container, q, meta, onDone) {
     submit.remove();
     $('#fb', container).innerHTML = `
       <div class="fb ${ok ? 'ok' : 'bad'}">
-        <h3>${ok ? `${icon('check')} Riktig` : timeout ? `${icon('clock')} Tiden gikk ut` : `${icon('x')} Ikke helt riktig`}</h3>
+        <h3>${ok ? `${icon('check')} Riktig` : `${icon('x')} Ikke helt riktig`}</h3>
         <p>${q.explain}</p>
         <button class="primary" id="nextq">${meta.nextLabel || 'Neste'}</button>
       </div>`;
@@ -297,7 +282,7 @@ function renderQuestion(container, q, meta, onDone) {
     $('#nextq', container).focus({ preventScroll: true });
     $('#fb', container).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
-  submit.onclick = () => finish(false);
+  submit.onclick = finish;
 }
 
 function runQuiz(id, practice) {
