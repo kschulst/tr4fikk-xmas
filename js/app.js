@@ -3,7 +3,7 @@
 // ---------- Innstillinger ----------
 const CONFIG = {
   name: 'Jonathan',
-  from: 'Kenneth',
+  from: 'Mamma og Pappa',
   attempts: 3,          // forsøk per del
   perQuiz: 10,          // spørsmål per teoriprøve
   passQuiz: 8,          // riktige som kreves for å bestå teoriprøven
