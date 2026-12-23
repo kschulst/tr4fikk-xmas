@@ -9,6 +9,7 @@ const CONFIG = {
   passQuiz: 8,          // riktige som kreves for å bestå teoriprøven
   drivePass: 8,         // riktige svar som kreves på prøvekjøringen (av 11)
   driveMaxFaults: 2,    // flest tillatte kjørefeil
+  deadline: 'før sommeren 2027', // når kjøretimene må være tatt ut (vises på gavekortet)
 };
 
 const STAGES = [
@@ -406,6 +407,7 @@ function renderCertificate() {
           <div class="cert-top">Gavekort</div>
           <h1>${n} ${timerWord(n)}</h1>
           <p class="cert-sub">hos trafikkskolen</p>
+          ${n > 0 ? `<p class="cert-deadline">Må tas ut ${CONFIG.deadline}</p>` : ''}
           <p>til</p>
           <h2>${CONFIG.name}</h2>
           <div class="cert-stages">${STAGES.map((s) => `<span class="${state.stages[s.id].passed ? 'yes' : 'no'}">${state.stages[s.id].passed ? icon('check') : icon('x')} ${s.title}</span>`).join('')}</div>
