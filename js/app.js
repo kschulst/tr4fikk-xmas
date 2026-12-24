@@ -72,6 +72,76 @@ function show(html) {
   document.body.classList.remove('wide');
   app.innerHTML = html;
   window.scrollTo(0, 0);
+  renderCheat();
+}
+
+// ---------- Testverktøy ----------
+const CHEAT = (() => {
+  const p = new URLSearchParams(location.search);
+  if (p.has('juks')) sessionStorage.setItem('tr4fikk-juks', '1');
+  if (p.has('ikkejuks')) sessionStorage.removeItem('tr4fikk-juks');
+  return sessionStorage.getItem('tr4fikk-juks') === '1';
+})();
+if (CHEAT) document.body.classList.add('cheat');
+
+function setStages(results) {
+  // results: true = bestått, false = alle forsøk brukt, null = ikke startet
+  STAGES.forEach((s, i) => {
+    const r = results[i];
+    state.stages[s.id] = r === true ? { passed: true, attempts: 1, best: 'juks' }
+      : r === false ? { passed: false, attempts: CONFIG.attempts, best: 'juks' }
+      : { passed: false, attempts: 0 };
+  });
+  state.opened = true;
+  save();
+  renderHub();
+}
+
+function renderCheat() {
+  if (!CHEAT) return;
+  let box = document.getElementById('cheatbox');
+  if (!box) {
+    box = document.createElement('aside');
+    box.id = 'cheatbox';
+    box.className = 'noprint';
+    document.body.appendChild(box);
+  }
+  box.innerHTML = `<b>Juksemodus</b>
+    <div class="cheat-base">
+      <button data-c="all">Bestå alle</button>
+      <button data-c="three">Bestå 3 av 4</button>
+      <button data-c="none">Stryk alle</button>
+      <button data-c="next">Bestå neste del</button>
+      <button data-c="reset">Nullstill</button>
+    </div>
+    <div class="cheat-extra"></div>`;
+  const acts = {
+    all: () => setStages([true, true, true, true]),
+    three: () => setStages([true, true, false, true]),
+    none: () => setStages([false, false, false, false]),
+    next: () => {
+      const s = STAGES.find((x) => !finished(x.id));
+      if (!s) return renderHub();
+      state.stages[s.id] = { passed: true, attempts: 1, best: 'juks' };
+      state.opened = true; save(); renderHub();
+    },
+    reset: () => { localStorage.removeItem(STORE); location.href = location.pathname; },
+  };
+  box.querySelectorAll('[data-c]').forEach((b) => (b.onclick = acts[b.dataset.c]));
+}
+
+function addCheat(key, label, fn) {
+  if (!CHEAT) return;
+  const extra = document.querySelector('#cheatbox .cheat-extra');
+  if (!extra) return;
+  removeCheat(key);
+  const b = document.createElement('button');
+  b.dataset.k = key; b.textContent = label; b.className = 'hot'; b.onclick = fn;
+  extra.appendChild(b);
+}
+function removeCheat(key) {
+  const b = document.querySelector(`#cheatbox [data-k="${key}"]`);
+  if (b) b.remove();
 }
 
 // ---------- Lyd ----------
@@ -248,7 +318,7 @@ function renderQuestion(container, q, meta, onDone) {
       ${q.img ? `<div class="qimg">${renderImage(q.img)}</div>` : ''}
       <h2 class="qtext">${q.q}</h2>
       <p class="qhint">${q.multi ? 'Velg <b>alle</b> svar som er riktige' : 'Velg ett svar'}</p>
-      <div class="opts">${order.map((oi, n) => `<button class="opt" data-i="${oi}"><span class="opt-letter">${letters[n]}</span><span>${q.opts[oi][0]}</span></button>`).join('')}</div>
+      <div class="opts">${order.map((oi, n) => `<button class="opt" data-i="${oi}"${q.opts[oi][1] ? ' data-ok' : ''}><span class="opt-letter">${letters[n]}</span><span>${q.opts[oi][0]}</span></button>`).join('')}</div>
       <div class="qactions"><button class="primary" id="submit" disabled>Svar</button></div>
       <div class="feedback" id="fb"></div>
     </div>`;
@@ -258,12 +328,22 @@ function renderQuestion(container, q, meta, onDone) {
   btns.forEach((b) => (b.onclick = () => {
     const i = +b.dataset.i;
     if (q.multi) { chosen.has(i) ? chosen.delete(i) : chosen.add(i); }
+    else if (chosen.has(i)) chosen.clear();
     else { chosen.clear(); chosen.add(i); }
     btns.forEach((x) => x.classList.toggle('sel', chosen.has(+x.dataset.i)));
     submit.disabled = chosen.size === 0;
   }));
 
+  addCheat('svar', 'Svar riktig', () => {
+    if (submit.isConnected === false || !submit.parentNode) return;
+    chosen.clear();
+    q.opts.forEach((o, i) => { if (o[1]) chosen.add(i); });
+    btns.forEach((x) => x.classList.toggle('sel', chosen.has(+x.dataset.i)));
+    finish();
+  });
+
   function finish() {
+    removeCheat('svar');
     const correct = new Set(q.opts.map((o, i) => (o[1] ? i : -1)).filter((i) => i >= 0));
     const ok = correct.size === chosen.size && [...correct].every((i) => chosen.has(i));
     btns.forEach((b) => {
@@ -367,6 +447,14 @@ function runDrive(practice) {
     }
   };
   let qn = 0;
+  addCheat('maal', 'Hopp til mål (alt riktig)', () => {
+    Drive.stop();
+    driveDone({ correct: 11, total: 11, answered: 11, faults: [], crash: null });
+  });
+  addCheat('krasj', 'Avslutt med kollisjon', () => {
+    Drive.stop();
+    driveDone({ correct: qn, total: 11, answered: qn, faults: [], crash: 'Du kolliderte (juks).' });
+  });
   Drive.start($('#cv'), {
     ask(key, cb) {
       qn++;
@@ -381,7 +469,9 @@ function runDrive(practice) {
         cb(ok);
       });
     },
-    onFinish(res) {
+    onFinish(res) { driveDone(res); },
+  });
+  function driveDone(res) {
       const pass = !res.crash && res.faults.length <= CONFIG.driveMaxFaults && res.correct >= CONFIG.drivePass;
       record(4, pass, `${res.correct}/11, ${res.faults.length} feil${res.crash ? ', kollisjon' : ''}`, practice);
       resultScreen(4, pass, practice, `
@@ -391,8 +481,7 @@ function runDrive(practice) {
           <div><b>${res.faults.length}</b><small>kjørefeil (maks ${CONFIG.driveMaxFaults})</small></div>
         </div>
         ${res.faults.length ? `<ul class="faults">${res.faults.map((f) => `<li>${f}</li>`).join('')}</ul>` : '<p>Ingen kjørefeil. Pent kjørt!</p>'}`);
-    },
-  });
+  }
 }
 
 // ---------- Gavekort ----------
